@@ -1,30 +1,30 @@
-# Phân công nhiệm vụ nhóm – Retail Sales Intelligence (DHV301)
+# Team role allocation – Retail Sales Intelligence (DHV301)
 
-Vai trò theo đề (được phép chồng lấn): Project lead / problem framing, Data preparation lead, EDA and visualization lead, BI dashboard lead. Cả nhóm phải hiểu toàn bộ logic dự án và cùng tham gia thuyết trình.
+Roles specified in the assignment (overlap is allowed): Project lead / problem framing, Data preparation lead, EDA and visualization lead, BI dashboard lead. All team members must understand the project's full logic and participate in the presentation.
 
-| Thành viên | Vai trò | Việc phụ trách | Sản phẩm bàn giao | Trạng thái |
+| Member | Role | Responsibilities | Deliverables | Status |
 |---|---|---|---|:---:|
-| **Hưng** | Data preparation lead & EDA lead | Làm sạch dữ liệu (D1–D8), Thống kê mô tả & Khám phá dữ liệu EDA (D9–D14), trả lời Q1–Q4 | `notebooks/01_data_cleaning_eda.ipynb`, `data_cleaned/superstore_clean.csv`, `docs/data_dictionary.md`, `reports/eda_insights.md` | **Hoàn thành** |
-| **Hiếu** | Machine Learning / Regression lead | Xây dựng mô hình hồi quy tuyến tính (M1–M10), kiểm định giả định & phần dư, trả lời Q5 | `notebooks/02_linear_regression.ipynb`, `docs/assumptions_limitations.md` (mục 5) | **Hoàn thành** |
-| **Hoàng** | BI dashboard lead & Project lead | Xây dựng mô hình dữ liệu Power BI, DAX measure, thiết kế dashboard 3 trang, tài liệu KPI | `pbix/RetailSales.pbip`, `pbix/RetailSales.pbix`, `docs/kpi_dax_notes.md`, `docs/kpi_validation.csv`, `screenshots/` | **Hoàn thành kỹ thuật; chờ xác nhận nhóm** |
+| **Hưng** | Data preparation lead & EDA lead | Data cleaning (D1–D8), descriptive statistics & exploratory data analysis (D9–D14), answers to Q1–Q4 | `notebooks/01_data_cleaning_eda.ipynb`, `data_cleaned/superstore_clean.csv`, `docs/data_dictionary.md`, `reports/eda_insights.md` | **Complete** |
+| **Hiếu** | Machine Learning / Regression lead | Build linear regression models (M1–M10), check assumptions & residuals, answer Q5 | `notebooks/02_linear_regression.ipynb`, `docs/assumptions_limitations.md` (section 5) | **Complete** |
+| **Hoàng** | BI dashboard lead & Project lead | Build the Power BI data model and DAX measures, design the 3-page dashboard, document KPIs | `pbix/RetailSales.pbip`, `pbix/RetailSales.pbix`, `docs/kpi_dax_notes.md`, `docs/kpi_validation.csv`, `screenshots/` | **Technical work complete; awaiting team confirmation** |
 
 ---
 
-## Xác nhận chung còn lại
+## Remaining shared confirmations
 
-Notebook và dữ liệu đã chạy lại độc lập bằng lệnh trên cùng máy; chưa có xác nhận chạy trên máy thành viên khác hoặc xác nhận nhận bàn giao. Nhóm cần làm bài kiểm tra thông điệp dashboard trong 10 giây, tập thuyết trình 8–10 phút và đối chiếu khai báo AI của từng thành viên. Chi tiết kiểm chứng kỹ thuật: [final_qa.md](final_qa.md).
+The notebooks and data have been rerun independently through commands on the same machine; execution on another member's machine and receipt of the handover have not been confirmed. The team needs to conduct the dashboard's 10-second message test, rehearse the 8–10-minute presentation, and cross-check each member's AI declaration. Technical verification details: [final_qa.md](final_qa.md).
 
-## Bảng theo dõi tiến độ công việc của Hiếu (M1 – M10)
+## Hiếu's task progress tracker (M1 – M10)
 
-| Mã | Nhiệm vụ | Đầu ra | Trạng thái |
+| ID | Task | Output | Status |
 | :---: | :--- | :--- | :---: |
-| **M1** | Xác nhận loại hồi quy: Hồi quy đa biến trọng tâm, đối chiếu đơn biến | Ghi ở đầu notebook `02_linear_regression.ipynb` | ✅ Hoàn thành |
-| **M2** | Chọn biến đích $Y$ (`Sales`) và các biến đầu vào $X$ (loại trừ biến rò rỉ, mã định danh) | Bảng biến kèm lý do tại Mục 1 notebook 02 | ✅ Hoàn thành |
-| **M3** | Chia tập Train/Test theo `Order ID` (GroupShuffleSplit, 80:20, `random_state=42`) | Code chia dữ liệu tại Mục 2 notebook 02 | ✅ Hoàn thành |
-| **M4** | Xây dựng mô hình mốc DummyRegressor (Mean tập Train) | Code & kết quả tại Mục 3 notebook 02 | ✅ Hoàn thành |
-| **M5** | Huấn luyện hồi quy tuyến tính với Pipeline (OneHotEncoder chỉ fit trên Train) | Pipeline tại Mục 4 notebook 02 | ✅ Hoàn thành |
-| **M6** | Đánh giá trên tập kiểm tra bằng MAE, RMSE, R² (so sánh Baseline vs Đơn biến vs Đa biến) | Bảng đối sánh tại Mục 5 notebook 02 | ✅ Hoàn thành |
-| **M7** | Biểu đồ Actual vs Predicted, Đồ thị phần dư, Phân phối phần dư & kiểm tra ngoại lai | 3 biểu đồ tại Mục 6 notebook 02, mở rộng log1p | ✅ Hoàn thành |
-| **M8** | Diễn giải hệ số hồi quy theo ngôn ngữ nghiệp vụ ("có mối liên hệ") | Bảng hệ số tại Mục 7 notebook 02 | ✅ Hoàn thành |
-| **M9** | Trả lời Câu hỏi 5; kết luận và nêu rõ các giới hạn mô hình | Mục 8 notebook 02, `assumptions_limitations.md`, `README.md` | ✅ Hoàn thành |
-| **M10** | Chạy lại toàn bộ trên file sạch của Hưng (`superstore_clean.csv`) bằng Restart & Run All | Notebook 02 thực thi 100% không lỗi | ✅ Hoàn thành |
+| **M1** | Confirm regression type: focus on multiple regression, compare with simple regression | Recorded at the start of `02_linear_regression.ipynb` | ✅ Complete |
+| **M2** | Select target $Y$ (`Sales`) and inputs $X$ (exclude leakage variables and identifiers) | Variable table with rationale in section 1 of notebook 02 | ✅ Complete |
+| **M3** | Split Train/Test by `Order ID` (GroupShuffleSplit, 80:20, `random_state=42`) | Splitting code in section 2 of notebook 02 | ✅ Complete |
+| **M4** | Build the DummyRegressor baseline (Train mean) | Code & results in section 3 of notebook 02 | ✅ Complete |
+| **M5** | Train linear regression with a Pipeline (OneHotEncoder fitted only on Train) | Pipeline in section 4 of notebook 02 | ✅ Complete |
+| **M6** | Evaluate on the test set using MAE, RMSE, R² (compare Baseline vs Simple vs Multiple) | Comparison table in section 5 of notebook 02 | ✅ Complete |
+| **M7** | Actual vs Predicted plot, residual plot, residual distribution & outlier checks | 3 plots in section 6 of notebook 02, plus the log1p extension | ✅ Complete |
+| **M8** | Interpret regression coefficients in business language ("is associated with") | Coefficient table in section 7 of notebook 02 | ✅ Complete |
+| **M9** | Answer Question 5; conclude and state model limitations explicitly | Section 8 of notebook 02, `assumptions_limitations.md`, `README.md` | ✅ Complete |
+| **M10** | Rerun everything on Hưng's clean file (`superstore_clean.csv`) using Restart & Run All | Notebook 02 executed fully without errors | ✅ Complete |

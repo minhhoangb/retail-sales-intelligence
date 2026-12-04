@@ -141,7 +141,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Biên lợi nhuận theo mức giảm giá'"
+                  "Value": "'Profit margin by discount level'"
                 }
               }
             },

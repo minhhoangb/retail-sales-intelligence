@@ -7,11 +7,11 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# File tạm của Office và Power BI
+# Office and Power BI temporary files
 ~$*
 *.tmp
 
-# Hệ điều hành
+# Operating system
 .DS_Store
 Thumbs.db
 desktop.ini

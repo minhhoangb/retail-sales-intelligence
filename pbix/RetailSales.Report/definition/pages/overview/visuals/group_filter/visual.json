@@ -63,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nhóm sản phẩm'"
+                  "Value": "'Product category'"
                 }
               }
             },

@@ -1,88 +1,88 @@
-# Quyền riêng tư và chia sẻ dữ liệu có trách nhiệm
+# Privacy and responsible data sharing
 
-**Người phụ trách:** Hưng  
-**Liên quan:** mục 5.4 (D6) của [`notebooks/01_data_cleaning_eda.ipynb`](../notebooks/01_data_cleaning_eda.ipynb)  
-**Áp dụng cho:** `data_cleaned/superstore_clean.csv`
-
----
-
-## 1. Nguồn và quyền sử dụng
-
-- Nguồn: [Superstore Dataset – Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final), người đăng `vivek468`.
-- Mô tả trên Kaggle ghi dữ liệu **chỉ dùng cho mục đích giáo dục**. Nhóm dẫn nguồn này ở mọi nơi dùng dataset.
-- Dữ liệu được lấy từ Tableau theo mô tả của người đăng, **chưa được kiểm chứng là dữ liệu của một doanh nghiệp bán lẻ thực tế**.
-- Nhóm dùng dataset cho bài tập môn DHV301 và không dùng cho mục đích thương mại.
+**Owner:** Hưng\
+**Related:** section 5.4 (D6) of [`notebooks/01_data_cleaning_eda.ipynb`](../notebooks/01_data_cleaning_eda.ipynb)\
+**Applies to:** `data_cleaned/superstore_clean.csv`
 
 ---
 
-## 2. Đánh giá rủi ro theo từng trường
+## 1. Source and permitted use
 
-Đánh giá dựa trên **đặc điểm thực tế** của dữ liệu trong dataset, không chỉ trên tên cột.
+- Source: [Superstore Dataset – Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final), uploaded by `vivek468`.
+- The Kaggle description states that the data is **for educational purposes only**. The team cites this source wherever the dataset is used.
+- According to the uploader, the data originated from Tableau; **it has not been verified as data from an actual retail business**.
+- The team uses the dataset for the DHV301 coursework, with no commercial use.
 
-| Trường | Đặc điểm trong dữ liệu | Loại thông tin | Rủi ro | Cách xử lý trong dữ liệu sạch |
+---
+
+## 2. Risk assessment by field
+
+This assessment considers the **actual characteristics** of the dataset, rather than column names alone.
+
+| Field | Characteristics in the dataset | Information type | Risk | Treatment in cleaned data |
 |---|---|---|---|---|
-| `Customer Name` | 793 tên thật; quan hệ 1–1 với `Customer ID`; 30 tên không theo quy tắc Title Case — chủ yếu do họ có tiền tố `Mc`/`Mac`/`De`/`La`; chỉ 2 tên lỗi thật sự (`Dean percer`, `Dorris liebe`); có tên trùng giữa nhiều người khác nhau | **Định danh cá nhân trực tiếp** | **Cao** | **Thay toàn bộ giá trị bằng mã giả `CUST-001`…`CUST-793`** |
-| `Customer ID` | Mã dạng `CG-12520`; không chứa tên nhưng là **khóa ổn định** nối trực tiếp về bản gốc công khai trên Kaggle. 3 mã có tiền tố chữ thường (`Dp-13240`, `Co-12640`, `Dl-13600`) | Mã định danh gián tiếp | **Trung gian – Cao** | **Thay toàn bộ giá trị bằng cùng bộ mã giả `CUST-001`…`CUST-793`** |
-| `City`, `State` | 531 thành phố, 49 tiểu bang | Địa lý cấp vùng | Thấp | Giữ nguyên — cần cho phân tích vùng thị trường; không định danh cá nhân khi tách khỏi thông tin khách hàng |
-| `Postal Code` | 631 mã bưu chính | Địa lý đến cấp mã bưu chính | Thấp | Giữ nguyên (sau khi sửa mất số 0 đầu) |
-| `Order ID` | Mã đơn hàng, không chứa thông tin cá nhân | Định danh giao dịch | Rất thấp | Giữ nguyên |
-| `Sales`, `Quantity`, `Discount`, `Profit` | Số liệu giao dịch | Tài chính | Rất thấp | Giữ nguyên |
+| `Customer Name` | 793 personal names; a one-to-one relationship with `Customer ID`; 30 names do not follow Title Case, mainly surnames with `Mc`/`Mac`/`De`/`La` prefixes; only two actual capitalization errors (`Dean percer`, `Dorris liebe`); names may be shared by different people | **Direct personal identifier** | **High** | **Replace all values with pseudonyms `CUST-001`…`CUST-793`** |
+| `Customer ID` | Codes such as `CG-12520`; contain no names but are **stable keys** linking directly to the public original on Kaggle. Three codes have lowercase prefixes (`Dp-13240`, `Co-12640`, `Dl-13600`) | Indirect identifier | **Medium–High** | **Replace all values with the same pseudonym set `CUST-001`…`CUST-793`** |
+| `City`, `State` | 531 cities, 49 states | Regional geographic information | Low | Retain for market-region analysis; not individually identifying when separated from customer information |
+| `Postal Code` | 631 postal codes | Geography at postal-code level | Low | Retain after restoring missing leading zeros |
+| `Order ID` | Order codes containing no personal information | Transaction identifier | Very low | Retain |
+| `Sales`, `Quantity`, `Discount`, `Profit` | Transaction figures | Financial information | Very low | Retain |
 
 ---
 
-## 3. Quyết định xử lý
+## 3. Treatment decisions
 
-### 3.1. Ẩn danh `Customer Name` **và** `Customer ID`
+### 3.1. Pseudonymize `Customer Name` **and** `Customer ID`
 
-**Quyết định:** thay giá trị của **cả hai cột** bằng mã giả `CUST-001` … `CUST-793`.
+**Decision:** replace values in **both columns** with pseudonyms `CUST-001` … `CUST-793`.
 
-**Cơ sở và cách thực hiện:**
+**Rationale and implementation:**
 
-1. **Không xóa cột nào.** Giữ nguyên 21 cột và tên cột để không phá vỡ quy ước bàn giao với Hiếu (hồi quy) và Hoàng (dashboard). Các phép gom nhóm theo khách hàng vẫn chạy bình thường.
-2. **Mã giả được sinh một cách tất định:** sắp xếp 793 mã `Customer ID` gốc tăng dần rồi gán `CUST-001`, `CUST-002`, … Bất kỳ ai chạy lại notebook đều ra cùng kết quả → có thể kiểm chứng độc lập.
-3. **`Customer Name` nhận cùng mã với `Customer ID` tương ứng**, nên quan hệ 1–1 giữa hai cột được bảo toàn (kiểm chứng trong notebook mục 5.4.2).
-4. **Vì sao thay cả `Customer ID`, không chỉ `Customer Name`?** Vì `Customer ID` là khóa nối ngược về file gốc công khai trên Kaggle. Nếu giữ nguyên `CG-12520`, bất kỳ ai có file gốc đều nối được `CUST-144` với tên thật → việc ẩn danh chỉ mang tính hình thức, không có tác dụng bảo vệ.
-5. **Hiệu quả phụ có lợi:** cách này xử lý triệt để các lỗi định dạng đã phát hiện ở D2 — 3 mã `Customer ID` có tiền tố chữ thường (43 dòng) và 30 tên khách hàng không theo quy tắc Title Case (346 dòng) — vì giá trị gốc không còn tồn tại trong file sạch.
+1. **Do not remove any columns.** Keep all 21 columns and their names to preserve the handoff agreement with Hiếu (regression) and Hoàng (dashboard). Customer-level grouping continues to work.
+2. **Generate pseudonyms deterministically:** sort the 793 original `Customer ID` values in ascending order and assign `CUST-001`, `CUST-002`, … Anyone rerunning the notebook obtains the same result, enabling independent verification.
+3. **Assign `Customer Name` the same code as its corresponding `Customer ID`**, preserving the one-to-one relationship between the columns (verified in notebook section 5.4.2).
+4. **Why replace `Customer ID` as well as `Customer Name`?** `Customer ID` links back to the public original on Kaggle. If `CG-12520` were retained, anyone with the raw file could link `CUST-144` to the personal name, making the protection ineffective.
+5. **Additional benefit:** this also resolves the formatting issues found in D2: three `Customer ID` codes with lowercase prefixes (43 rows), and 30 customer names that do not follow Title Case (346 rows), because their original values no longer appear in the cleaned file.
 
-### 3.2. Giữ `City`, `State`, `Postal Code`
+### 3.2. Retain `City`, `State`, `Postal Code`
 
-Giữ nguyên vì cần cho phân tích vùng thị trường (câu hỏi 3: khu vực nào bán tốt) và dashboard của Hoàng. Ở mức độ này, chúng **không định danh cá nhân**: tổng hợp theo bang/thành phố không truy ngược được tới một cá nhân cụ thể. Bản đồ vùng bán hàng là thông tin kinh doanh hợp lý.
+Retain these fields for market-region analysis (question 3: which regions perform best) and Hoàng’s dashboard. At this level, they **do not individually identify a person**: state/city aggregates do not identify a specific individual. A sales-region map provides appropriate business information.
 
-### 3.3. Bảng ánh xạ
+### 3.3. Mapping table
 
-**Bảng ánh xạ gốc ↔ mã giả không được công bố** trong repository, trong bài nộp hay trong bản trình bày. Nhóm tái tạo lại được bảng ánh xạ từ file gốc bất cứ lúc nào thật sự cần (ví dụ để kiểm tra một nghiệp vụ cụ thể với doanh nghiệp). Đây là điểm khác biệt giữa "ẩn danh để chia sẻ" và "ẩn danh để phân tích".
+**Do not publish the original-to-pseudonym mapping** in the repository, submission or presentation. The team can recreate the mapping from the raw file whenever genuinely needed, for example to verify a specific business transaction with the company. This distinguishes pseudonymization for sharing from pseudonymization for analysis.
 
 ---
 
-## 4. Cách chia sẻ an toàn
+## 4. Safe sharing
 
-| Kênh chia sẻ | Mức an toàn | Hành động |
+| Sharing channel | Safety level | Action |
 |---|---|---|
-| Repository nhóm (Git) | **An toàn** | Chỉ đưa `data_cleaned/superstore_clean.csv` (đã ẩn danh). File `data_raw/Sample - Superstore.csv` chứa tên thật — nhóm **không** push file này lên repo công khai; nếu bắt buộc phải lưu trữ, đặt trong kho nội bộ riêng, không public. |
-| Bài nộp giảng viên | **Cần cẩn trọng** | Nộp bản đã ẩn danh. Nếu giảng viên cần file gốc để đối chiếu, gửi riêng kèm ghi chú nguồn Kaggle và mục đích giáo dục. |
-| Dashboard Power BI (Hoàng) | **An toàn** | Dùng file đã ẩn danh. **Không** join với file gốc để hiện tên thật trên dashboard. |
-| Notebook hồi quy (Hiếu) | **An toàn** | `Customer ID`/`Customer Name` chỉ dùng để gom nhóm, **không** đưa vào tập biến đầu vào `X` — chúng là định danh, không mang thông tin dự báo. |
-| Thuyết trình | **An toàn** | Không đưa tên khách hàng thật lên slide. Dùng mã giả `CUST-nnn` khi cần ví dụ về một khách hàng cụ thể. |
+| Team repository (Git) | **Safe** | Include only `data_cleaned/superstore_clean.csv` (pseudonymized). `data_raw/Sample - Superstore.csv` contains personal names; the team must **not** push it to a public repository. If retention is required, use a separate private internal repository. |
+| Instructor submission | **Use care** | Submit the pseudonymized version. If the instructor needs the raw file for comparison, send it separately with a note identifying the Kaggle source and educational purpose. |
+| Power BI dashboard (Hoàng) | **Safe** | Use the pseudonymized file. **Do not** join the raw file to display personal names on the dashboard. |
+| Regression notebook (Hiếu) | **Safe** | Use `Customer ID`/`Customer Name` only for grouping; **exclude** them from input features `X`, because they are identifiers rather than predictive information. |
+| Presentation | **Safe** | Do not show customer personal names on slides. Use `CUST-nnn` pseudonyms when illustrating a specific customer. |
 
 ---
 
-## 5. Tự kiểm tra trước khi bàn giao
+## 5. Handoff self-check
 
-Các kiểm tra sau được chạy trong notebook 01 (mục 5.4.2 và 7.1) và kiểm chứng lại độc lập:
+The following checks run in notebook 01 (sections 5.4.2 and 7.1) and were independently verified:
 
-- [x] Mọi giá trị `Customer Name` khớp mẫu `CUST-\d{3}` — không còn tên thật
-- [x] Mọi giá trị `Customer ID` khớp mẫu `CUST-\d{3}`
-- [x] Số khách hàng giữ nguyên: **793** (không mất hay trùng khách hàng)
-- [x] Quan hệ 1–1 giữa `Customer ID` và `Customer Name` vẫn giữ nguyên
-- [x] Không có chuỗi nào trong `Customer Name` chứa khoảng trắng (tên thật luôn có dấu cách)
-- [x] Không có NaN trong toàn bộ dữ liệu sạch
-- [x] Số dòng khớp: 9.994 − 1 = 9.993
+- [x] Every `Customer Name` matches `CUST-\d{3}`; no personal names remain
+- [x] Every `Customer ID` matches `CUST-\d{3}`
+- [x] Customer count remains **793**, with no lost or duplicated customers
+- [x] The one-to-one relationship between `Customer ID` and `Customer Name` is preserved
+- [x] No `Customer Name` string contains a space (original personal names always contain spaces)
+- [x] No NaN values occur anywhere in the cleaned data
+- [x] Row counts reconcile: 9,994 − 1 = 9,993
 
 ---
 
-## 6. Ranh giới và điểm chưa giải quyết được
+## 6. Boundaries and unresolved limitations
 
-- **Ẩn danh ở cấp bản ghi, không ở cấp hành vi.** Dữ liệu vẫn cho phép suy ra hành vi mua hàng của từng khách hàng (thời điểm, sản phẩm, giá trị). Với một bộ dữ liệu công khai về hành vi mua hàng, đây là giới hạn không tránh được nếu muốn giữ dữ liệu ở mức chi tiết dòng.
-- **Không thể ẩn danh hoàn toàn.** Vì đề tài cần phân tích theo khu vực, phân khúc và cả đơn hàng, nên bản ghi phải giữ nguyên cấu trúc. Nhóm chọn ẩn danh ở cấp **danh tính khách hàng** và giữ nguyên mọi thông tin giao dịch.
-- **`Order ID` không chứa PII** nên được giữ nguyên; nếu giảng viên yêu cầu mức ẩn danh cao hơn, có thể thay cả `Order ID` bằng mã giả theo cùng nguyên tắc — nhưng phải báo cả nhóm trước vì ảnh hưởng đến việc nối dữ liệu giữa các thành phần.
-- **Dữ liệu là mẫu giáo dục**, không phải dữ liệu khách hàng thật, nên rủi ro thực tế thấp hơn nhiều so với dữ liệu doanh nghiệp. Tuy vậy nhóm vẫn giữ nguyên nguyên tắc ẩn danh như với dữ liệu thật, để quy trình có thể dùng lại được.
+- **Pseudonymization protects identity fields, not behavior.** The data still allows customer purchase behavior to be inferred (timing, products and value). For a public purchase-behavior dataset, this limitation is unavoidable while retaining line-item detail.
+- **Complete anonymity is not possible.** Regional, segment and order analysis requires preserving record structure. The team pseudonymizes **customer identity** while retaining transaction information.
+- **`Order ID` contains no PII** and is retained. If the instructor requires stronger protection, it could also be replaced with pseudonyms using the same principle; inform the entire team first because this affects joins between project components.
+- **This is an educational sample**, rather than actual customer data, so practical risk is much lower than for business data. The team nevertheless applies the same pseudonymization principles so the workflow can be reused.

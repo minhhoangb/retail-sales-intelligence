@@ -1,33 +1,35 @@
-# Dashboard Retail Sales Intelligence
+# Retail Sales Intelligence Dashboard
 
-Mở `RetailSales.pbip` bằng Power BI Desktop. Project này có mô hình import, lịch Calendar và 3 trang dashboard; đã Refresh từ file sạch 9.993 dòng, 5.009 đơn. Nguồn project ở định dạng text để review bằng Git. Bản nộp [RetailSales.pbix](RetailSales.pbix) đã được lưu từ Desktop, mở lại và Refresh thành công; engine riêng của PBIX đạt 66/66 đối chiếu KPI. Xem [biên bản QA](../docs/final_qa.md).
+Open `RetailSales.pbip` in Power BI Desktop. This project contains an import model, a Calendar table and three dashboard pages. The previously validated version was refreshed from the cleaned file with 9,993 rows and 5,009 orders. The project source uses a text format for Git review. The submission [RetailSales.pbix](RetailSales.pbix) was previously saved from Desktop, reopened and refreshed successfully; its own engine passed 66/66 KPI comparisons. See the [QA record](../docs/final_qa.md).
 
-## Mở trên máy khác
+> **English translation status (2026-12-04):** The PBIP report labels, page names and semantic-model descriptions are now in English. `RetailSales.pbix` and the images in `screenshots/` are historical exports from before this translation. Power BI Desktop is unavailable in the current environment, so these exports have not been regenerated or visually verified in English. Open the PBIP and follow the submission export steps below to update them. The previous Desktop QA results describe the earlier export.
 
-1. Mở RetailSales.pbip (hoặc RetailSales.Report/definition.pbir).
-2. Vào Transform data → Edit parameters, đổi `ProjectRoot` sang thư mục repo trên máy đó. Giá trị hiện tại là `D:\DHV301\retail-sales-intelligence`.
-3. Refresh. Nguồn luôn là `data_cleaned/superstore_clean.csv`, UTF-8 BOM, ngày yyyy-MM-dd; giữ Postal Code kiểu text. Không thay bằng CSV gốc.
-4. Khi bỏ hết bộ lọc, Total Orders phải là 5.009. Calendar lọc Sales theo Order Date.
+## Open on another computer
 
-## Kiểm chứng KPI bằng lệnh
+1. Open RetailSales.pbip (or RetailSales.Report/definition.pbir).
+2. Go to Transform data → Edit parameters and change `ProjectRoot` to the repository folder on that computer. Its current value is `D:\DHV301\retail-sales-intelligence`.
+3. Refresh. The source must remain `data_cleaned/superstore_clean.csv`, UTF-8 BOM, dates yyyy-MM-dd; keep Postal Code as text. Do not replace it with the raw CSV.
+4. With all filters cleared, Total Orders must be 5,009. Calendar filters Sales by Order Date.
 
-Mở project và Refresh trong Desktop trước, rồi chạy từ thư mục gốc:
+## Validate KPIs from the command line
+
+Open and refresh the project in Desktop first, then run from the repository root:
 
 ```powershell
 pwsh -NoProfile -File pbix/export_kpi_results.ps1
 python pbix/validate_kpis.py --actual docs/kpi_powerbi_actual.json
 ```
 
-Script PowerShell chỉ đọc engine cục bộ và ghi kết quả vào docs; không sửa model, không điều khiển giao diện, không tải dependency. Script Python tính độc lập từ CSV bằng Decimal. Lần đã kiểm tra: 66/66 PASS trong 6 ngữ cảnh, kèm kiểm tra chia 0 trên engine. Xem docs/kpi_dax_notes.md.
+The PowerShell script only reads the local engine and writes results to docs; it does not change the model, control the interface or download dependencies. The Python script independently calculates the CSV baseline using Decimal. The previous validation passed 66/66 checks across six contexts, including engine checks for division by zero. See docs/kpi_dax_notes.md.
 
-## Xuất bản nộp
+## Export the submission
 
-1. Kiểm tra hiển thị cả 3 trang và thao tác slicer; xóa bộ lọc trước khi lưu bản tổng quan.
-2. File → Save as → Power BI Desktop (*.pbix), lưu `pbix/RetailSales.pbix`. Power BI Desktop hỗ trợ chuyển PBIP thành PBIX qua Save as; chưa có đường chuyển bằng lệnh được Microsoft hỗ trợ.
-3. Mở lại PBIX, Refresh, kiểm tra Total Orders 5.009.
-4. Chụp Model view và 3 trang vào screenshots/, từ chính bản dùng nguồn sạch. Đã có 01_overview.png, 02_products_regions.png, 03_discounts.png và 04_model.png.
-5. Nhờ người khác trong nhóm nêu thông điệp chính sau khi xem 10 giây; chỉ đánh dấu DoD đầy đủ khi đã đạt bước này.
+1. Check all three pages and slicer interactions; clear filters before saving the overview.
+2. File → Save as → Power BI Desktop (*.pbix), saving `pbix/RetailSales.pbix`. Power BI Desktop supports converting PBIP to PBIX through Save as; Microsoft does not support a command-line conversion workflow.
+3. Reopen the PBIX, refresh and check that Total Orders is 5,009.
+4. Capture Model view and the three pages in screenshots/, using the version connected to cleaned data. Existing files are 01_overview.png, 02_products_regions.png, 03_discounts.png and 04_model.png; replace them with new captures after validating the English version.
+5. Ask another team member to identify the key message after viewing for 10 seconds; mark the DoD fully complete only after passing this step.
 
-Ba trang: Tổng quan (xu hướng doanh thu theo tháng, lợi nhuận và số đơn theo năm), Sản phẩm và thị trường (Category, Sub-Category, Region và Segment), Giảm giá và lợi nhuận (mối liên hệ quan sát; không kết luận nhân quả).
+The three pages are Overview (monthly sales trends, annual profit and order count), Products and Markets (Category, Sub-Category, Region and Segment), and Discounts and Profit (observed associations; no causal conclusions).
 
-Mô tả và công thức từng measure, cách tính AOV khi lọc nhóm sản phẩm, quy tắc BLANK của kỳ trước và trạng thái DoD đều ở docs/kpi_dax_notes.md.
+Measure descriptions and formulas, AOV under product-group filters, previous-period BLANK rules and DoD status are documented in docs/kpi_dax_notes.md.

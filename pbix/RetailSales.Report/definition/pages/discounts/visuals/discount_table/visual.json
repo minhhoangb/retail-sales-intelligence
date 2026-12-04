@@ -25,7 +25,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Đối chiếu từng mức giảm giá (cuộn để xem đủ)'"
+                  "Value": "'Compare discount levels (scroll to see all)'"
                 }
               }
             },

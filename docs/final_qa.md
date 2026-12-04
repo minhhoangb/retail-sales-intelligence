@@ -1,46 +1,62 @@
-# Kiểm chứng cuối — 03/11/2026
+# Final verification — 3 November 2026
 
-## Kết quả đã thực hiện
+## Completed checks
 
-| Hạng mục | Kết quả |
+| Item | Result |
 |---|---|
-| Notebook 01 | Chạy lại bằng kernel Jupyter sạch trên bản sao: 65 cell code, 0 lỗi, 11 output biểu đồ PNG |
-| Notebook 02 sau sửa | Chạy lại bằng kernel Jupyter sạch: 9 cell code, 0 lỗi, có output hình và bảng hệ số mới |
-| Tái tạo CSV | 9.993 dòng × 21 cột, 5.009 đơn; file sinh lại giống hệt CSV hiện có; nguồn raw không đổi |
-| Train/Test | GroupShuffleSplit theo Order ID; có assert không trùng đơn giữa hai tập |
-| Hồi quy OLS | MAE 216,54 USD; RMSE 502,05 USD; R² 0,3131 |
-| Hồi quy log | MAE 165,31 USD; RMSE 520,44 USD; R² log 0,5701. MAE tốt hơn nhưng RMSE kém hơn OLS |
-| Nhóm tham chiếu | Sub-Category: Accessories; Region: Central; Segment: Consumer; Ship Mode: First Class |
-| Power BI bằng lệnh | Mở PBIP, Refresh Full qua TOM; xuất DAX bằng export_kpi_results.ps1; đối chiếu Decimal 66/66 PASS; hai kiểm tra DIVIDE đều PASS |
-| Kiểm tra hiển thị | Xem trực tiếp 3 trang và Model view; chọn năm 2017 trên trang sản phẩm cho 1.687 đơn, bỏ chọn trở lại 5.009 đơn |
-| File nộp | pbix/RetailSales.pbix lưu bằng Desktop, mở lại trong tiến trình riêng; Refresh bằng TOM và kiểm chứng 66/66 KPI trên engine riêng; ZIP không có entry lỗi |
-| Ảnh bằng chứng | screenshots/01_overview.png, 02_products_regions.png, 03_discounts.png, 04_model.png; ảnh chụp Desktop thật, có thể bao gồm lớp phủ desktop ngoài báo cáo |
-| Milestone EDA | 4 PNG đầu tiên trích nguyên bản từ output notebook 01 đã thực thi trong milestones/eda/ |
+| Notebook 01 | Rerun on a copy with a clean Jupyter kernel: 65 code cells, 0 errors, 11 PNG chart outputs |
+| Notebook 02 after corrections | Rerun with a clean Jupyter kernel: 9 code cells, 0 errors, new figure outputs and coefficient table |
+| CSV regeneration | 9,993 rows × 21 columns, 5,009 orders; regenerated file identical to the existing CSV; raw source unchanged |
+| Train/Test | GroupShuffleSplit by Order ID; assertion verifies no overlapping orders between the two sets |
+| OLS regression | MAE USD 216.54; RMSE USD 502.05; R² 0.3131 |
+| Log regression | MAE USD 165.31; RMSE USD 520.44; log R² 0.5701. Better MAE but worse RMSE than OLS |
+| Reference categories | Sub-Category: Accessories; Region: Central; Segment: Consumer; Ship Mode: First Class |
+| Power BI command-line checks | Opened PBIP, performed Full Refresh through TOM; exported DAX with export_kpi_results.ps1; Decimal comparison: 66/66 PASS; both DIVIDE checks PASS |
+| Display checks | Inspected all 3 pages and Model view directly; selecting 2017 on the product page showed 1,687 orders, clearing the selection restored 5,009 orders |
+| Submission file | pbix/RetailSales.pbix saved through Desktop and reopened in a separate process; refreshed through TOM and verified 66/66 KPIs on its own engine; ZIP has no corrupt entries |
+| Evidence screenshots | screenshots/01_overview.png, 02_products_regions.png, 03_discounts.png, 04_model.png; genuine Desktop captures, which may include desktop overlays outside the report |
+| EDA milestone | First 4 PNGs extracted unchanged from executed notebook 01 outputs into milestones/eda/ |
 
-Môi trường notebook: Python 3.14.7, dùng các thư viện đã cài trên máy. Power BI Desktop: 2.159.1231.0. Việc kiểm chứng bằng lệnh được ưu tiên; computer use dùng để Save as PBIX và kiểm tra hiển thị.
+Notebook environment: Python 3.14.7, using libraries installed on the machine. Power BI Desktop: 2.159.1231.0. Command-line verification was prioritized; computer use was used to Save as PBIX and inspect the display.
 
-## Nội dung đã sửa
+## Corrections made
 
-- Đồng bộ R² đơn biến (0,0473), hệ số Copiers (+2.035,40), Machines (+1.392,03), Quantity (+57,47) và trung bình phần dư (+6,55 USD).
-- Sửa nhóm cơ sở Accessories; in trực tiếp nhóm tham chiếu từ encoder.
-- Bỏ Category khỏi bảng biến vì code không dùng; ghi đúng giới hạn Order_Month tuyến tính.
-- Bỏ giới hạn trục đang che một số điểm ngoại lai trong biểu đồ hồi quy.
-- Báo cáo đầy đủ đánh đổi MAE/RMSE của mô hình log; không so sánh trực tiếp hai R² khác không gian.
-- Sửa các kết luận về giá niêm yết/tồn kho thành giới hạn chưa được xác minh; cập nhật khai báo Codex hỗ trợ rà soát hồi quy.
+- Aligned simple-regression R² (0.0473), coefficients for Copiers (+2,035.40), Machines (+1,392.03), Quantity (+57.47), and mean residual (+USD 6.55).
+- Corrected the baseline category to Accessories; printed reference categories directly from the encoder.
+- Removed Category from the variable table because the code does not use it; accurately documented the linear Order_Month limitation.
+- Removed axis limits that hid some outliers in the regression charts.
+- Reported the log model's full MAE/RMSE trade-off; avoided directly comparing R² values calculated in different spaces.
+- Reframed conclusions about list prices/inventory as unverified limitations; updated the declaration of Codex assistance with the regression review.
 
-## Mã kiểm tra file
+## File checksums
 
 - Raw SHA-256: `58fb59c63089e564d835e4aabe19d371757de1137a5bf1888243ae386c4b7a97`
 - Clean SHA-256: `c4369518b088d54f0fb192e891f6c7d1b1d530721aa411df22f9f0754384973c`
 - PBIX SHA-256: `21a566a50c1b3ce7c061d6368ea85f2e80aace920db7de624a853b7bc055f4a9`
 
-Hash PBIX ghi nhận tại thời điểm chốt QA; lưu lại bằng Desktop có thể đổi hash dù số liệu không đổi.
+The PBIX hash was recorded when QA was finalized; saving again through Desktop may change the hash even when the figures remain unchanged.
 
-## Còn cần nhóm xác nhận
+## Team confirmation still required
 
-- Chạy và đọc file sạch trên máy thành viên khác (P3.7, P6.2).
-- Thành viên nhận bàn giao xác nhận (P6.5).
-- Một thành viên khác nêu được thông điệp dashboard sau khi xem 10 giây.
-- Tập thuyết trình 8–10 phút và kiểm tra khai báo AI của từng người.
+- Run and read the clean file on another member's machine (P3.7, P6.2).
+- Obtain confirmation from the member receiving the handover (P6.5).
+- Have another member state the dashboard's message after viewing it for 10 seconds.
+- Rehearse the 8–10-minute presentation and check each member's AI declaration.
 
-Không đánh dấu hoàn tất thay cho các xác nhận này. Chưa commit hoặc push các thay đổi.
+Do not mark these complete without the corresponding confirmations. Changes have not been committed or pushed.
+
+## English translation — 4 December 2026
+
+The editable project documentation, notebooks and PBIP report/model source have been translated into English. The checks dated 3 November above describe the previous version; they do not establish Desktop validation of the English translation.
+
+Power BI Desktop is unavailable in the translation environment. The native `pbix/RetailSales.pbix` and `screenshots/` captures remain historical artifacts from before translation. Regenerate them from the translated PBIP and repeat Desktop display, refresh and native-engine KPI checks before treating them as English submission evidence. See [the export workflow](../pbix/README.md#export-the-submission).
+
+### Translation verification results
+
+- Executed all 65 EDA code cells and all 9 regression code cells successfully using direct IPython execution with the Matplotlib inline backend. A separate Jupyter kernel did not respond in this environment; these results do not claim a fresh-kernel Jupyter Run All test.
+- Regenerated 11 EDA PNG outputs and the regression diagnostics PNG, including English titles, axes and legends; visually inspected the figures. Regenerated the first four EDA milestone images from those outputs.
+- Preserved notebook cell counts, types and executable structure, allowing translated text and two derived aggregation display-label keywords. Notebook JSON passes nbformat validation.
+- Raw CSV SHA-256 remains `58fb59c63089e564d835e4aabe19d371757de1137a5bf1888243ae386c4b7a97`; cleaned CSV SHA-256 remains `c4369518b088d54f0fb192e891f6c7d1b1d530721aa411df22f9f0754384973c`.
+- CSV comparison against the existing saved Power BI KPI snapshot passed 66/66 checks across six contexts. This is a comparison with saved results, rather than a new live Power BI engine run.
+- Power BI JSON parses successfully; only descriptive text changed. Formulas, queries, filters and layout are preserved.
+- Language scan found no remaining Vietnamese prose in tracked editable text or notebook textual outputs, excluding preserved personal names.

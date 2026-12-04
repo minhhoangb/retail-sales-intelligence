@@ -63,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Khu vực'"
+                  "Value": "'Region'"
                 }
               }
             },

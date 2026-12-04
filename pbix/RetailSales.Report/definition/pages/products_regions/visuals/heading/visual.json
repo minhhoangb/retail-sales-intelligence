@@ -123,7 +123,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "SẢN PHẨM VÀ THỊ TRƯỜNG",
+                    "value": "PRODUCTS AND MARKETS",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",
@@ -136,7 +136,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "So sánh doanh thu, lợi nhuận và giá trị đơn trong từng nhóm • USD",
+                    "value": "Compare sales, profit and order value within each group • USD",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

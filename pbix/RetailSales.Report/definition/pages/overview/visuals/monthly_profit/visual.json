@@ -141,7 +141,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lợi nhuận theo năm'"
+                  "Value": "'Profit by year'"
                 }
               }
             },

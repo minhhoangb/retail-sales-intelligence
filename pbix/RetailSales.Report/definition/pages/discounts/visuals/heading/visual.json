@@ -123,7 +123,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "GIẢM GIÁ VÀ LỢI NHUẬN",
+                    "value": "DISCOUNTS AND PROFIT",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",
@@ -136,7 +136,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mối liên hệ quan sát theo mức giảm giá • Không kết luận nhân quả",
+                    "value": "Observed associations by discount level • No causal conclusions",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

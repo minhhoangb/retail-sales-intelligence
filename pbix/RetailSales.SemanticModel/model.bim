@@ -227,7 +227,7 @@
         "measures": [
           {
             "name": "Total Sales",
-            "description": "Tổng doanh thu trong ngữ cảnh lọc hiện tại.",
+            "description": "Total sales in the current filter context.",
             "displayFolder": "KPI",
             "expression": "SUM ( Sales[Sales] )",
             "formatString": "$#,0.00;($#,0.00);$0.00",
@@ -235,7 +235,7 @@
           },
           {
             "name": "Total Profit",
-            "description": "Tổng lợi nhuận, giữ cả giao dịch lỗ.",
+            "description": "Total profit, including loss-making transactions.",
             "displayFolder": "KPI",
             "expression": "SUM ( Sales[Profit] )",
             "formatString": "$#,0.00;($#,0.00);$0.00",
@@ -243,7 +243,7 @@
           },
           {
             "name": "Total Orders",
-            "description": "Số Order ID khác nhau trong ngữ cảnh lọc; một đơn có thể có nhiều mặt hàng.",
+            "description": "Distinct Order ID count in the filter context; one order may contain multiple line items.",
             "displayFolder": "KPI",
             "expression": "DISTINCTCOUNT ( Sales[Order ID] )",
             "formatString": "#,0",
@@ -251,7 +251,7 @@
           },
           {
             "name": "Total Quantity",
-            "description": "Tổng số lượng sản phẩm bán ra.",
+            "description": "Total quantity of products sold.",
             "displayFolder": "KPI",
             "expression": "SUM ( Sales[Quantity] )",
             "formatString": "#,0",
@@ -259,7 +259,7 @@
           },
           {
             "name": "Line Items",
-            "description": "Số dòng mặt hàng; không phải số đơn hàng.",
+            "description": "Number of line items; this is not the order count.",
             "displayFolder": "KPI",
             "expression": "COUNTROWS ( Sales )",
             "formatString": "#,0",
@@ -267,7 +267,7 @@
           },
           {
             "name": "Profit Margin",
-            "description": "Biên lợi nhuận = tổng lợi nhuận / tổng doanh thu; không lấy trung bình biên theo dòng.",
+            "description": "Profit margin = total profit / total sales; line-level margins are not averaged.",
             "displayFolder": "KPI",
             "expression": "DIVIDE ( [Total Profit], [Total Sales] )",
             "formatString": "0.00%;(0.00%);0.00%",
@@ -275,7 +275,7 @@
           },
           {
             "name": "Average Order Value",
-            "description": "Doanh thu của các mặt hàng được lọc / số đơn chứa các mặt hàng đó; không tính toàn bộ giỏ hàng ngoài bộ lọc.",
+            "description": "Sales of the filtered line items / number of orders containing those items; basket items outside the filter are excluded.",
             "displayFolder": "KPI",
             "expression": "DIVIDE ( [Total Sales], [Total Orders] )",
             "formatString": "$#,0.00;($#,0.00);$0.00",
@@ -283,7 +283,7 @@
           },
           {
             "name": "Loss Lines",
-            "description": "Số dòng mặt hàng có lợi nhuận âm; trả 0 khi không có dòng lỗ.",
+            "description": "Number of line items with negative profit; returns 0 when no loss-making lines exist.",
             "displayFolder": "KPI",
             "expression": "COALESCE ( COUNTROWS ( FILTER ( Sales, Sales[Profit] < 0 ) ), 0 )",
             "formatString": "#,0",
@@ -291,7 +291,7 @@
           },
           {
             "name": "Loss Line Rate",
-            "description": "Tỷ lệ dòng mặt hàng lỗ; không phải tỷ lệ đơn hàng lỗ.",
+            "description": "Proportion of loss-making line items; this is not the proportion of loss-making orders.",
             "displayFolder": "KPI",
             "expression": "DIVIDE ( [Loss Lines], [Line Items] )",
             "formatString": "0.00%;(0.00%);0.00%",
@@ -299,7 +299,7 @@
           },
           {
             "name": "Sales Previous Year",
-            "description": "Doanh thu cùng kỳ năm trước; chỉ trả kết quả khi chọn đúng một năm hoặc một tháng. Trả BLANK khi thiếu lịch sử hoặc chọn nhiều năm.",
+            "description": "Sales for the same period in the previous year; returns a result only for exactly one selected year or month. Returns BLANK when history is unavailable or multiple years are selected.",
             "displayFolder": "KPI",
             "expression": "IF ( HASONEVALUE ( 'Calendar'[Year] ), CALCULATE ( [Total Sales], DATEADD ( 'Calendar'[Date], -1, YEAR ) ) )",
             "formatString": "$#,0.00;($#,0.00);$0.00",
@@ -307,7 +307,7 @@
           },
           {
             "name": "Sales YoY %",
-            "description": "Tăng trưởng doanh thu cùng kỳ; BLANK khi kỳ hiện tại/kỳ trước thiếu dữ liệu hoặc mẫu số bằng 0.",
+            "description": "Year-over-year sales growth; BLANK when the current or previous period has no data or the denominator is zero.",
             "displayFolder": "KPI",
             "expression": "VAR PriorSales = [Sales Previous Year]\nVAR CurrentSales = [Total Sales]\nRETURN IF ( ISBLANK ( CurrentSales ) || ISBLANK ( PriorSales ), BLANK (), DIVIDE ( CurrentSales - PriorSales, PriorSales ) )",
             "formatString": "0.00%;(0.00%);0.00%",

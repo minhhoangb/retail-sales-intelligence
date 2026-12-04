@@ -141,7 +141,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo mức giảm giá'"
+                  "Value": "'Sales by discount level'"
                 }
               }
             },

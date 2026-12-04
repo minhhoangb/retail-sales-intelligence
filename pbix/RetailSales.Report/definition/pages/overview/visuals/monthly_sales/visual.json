@@ -141,7 +141,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo tháng'"
+                  "Value": "'Monthly sales'"
                 }
               }
             },

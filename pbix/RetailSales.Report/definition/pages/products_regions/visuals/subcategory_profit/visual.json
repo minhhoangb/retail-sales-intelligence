@@ -141,7 +141,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lợi nhuận theo phân nhóm sản phẩm (cuộn để xem đủ)'"
+                  "Value": "'Profit by sub-category (scroll to see all)'"
                 }
               }
             },

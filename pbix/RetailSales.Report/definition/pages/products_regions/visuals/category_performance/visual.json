@@ -155,7 +155,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu và lợi nhuận theo nhóm sản phẩm'"
+                  "Value": "'Sales and profit by category'"
                 }
               }
             },

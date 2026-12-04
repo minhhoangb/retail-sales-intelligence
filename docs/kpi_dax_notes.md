@@ -1,130 +1,130 @@
-# KPI và DAX cho Retail Sales Intelligence
+# KPIs and DAX for Retail Sales Intelligence
 
-Nguồn: `data_cleaned/superstore_clean.csv`, UTF-8 BOM, 9.993 dòng, 21 cột, 5.009 đơn. Dữ liệu phân tích là lịch sử 2014–2017, đơn vị tiền USD. Một dòng là một mặt hàng trong đơn.
+Source: `data_cleaned/superstore_clean.csv`, UTF-8 BOM, 9,993 rows, 21 columns, 5,009 orders. The analysis uses historical data from 2014–2017, in USD. Each row is one line item in an order.
 
-## Mô hình và nguồn dữ liệu
+## Model and data source
 
-- `Sales`: import 21 cột từ CSV sạch; ngày parse theo en-US từ yyyy-mm-dd; Postal Code là text.
-- `Calendar`: lịch đầy đủ 01/01/2014–31/12/2017, có Date duy nhất, Year và Month (yyyy-MM). Được đánh dấu bảng ngày bằng dataCategory Time và khóa Date.
-- Quan hệ chủ động Calendar[Date] (1) → Sales[Order Date] (*), lọc một chiều từ lịch sang giao dịch. Slicer thời gian dùng Calendar, không dùng ngày trực tiếp từ Sales.
-- `ProjectRoot` là tham số thư mục repo; đổi tham số trong Transform data → Edit parameters khi chuyển máy rồi Refresh.
-- File sạch đã xóa một dòng trùng theo quyết định của Hưng; không tự xử lý lại dữ liệu. Không đổi nguồn về raw.
+- `Sales`: imports 21 columns from the clean CSV; dates parsed as yyyy-mm-dd using en-US; Postal Code is text.
+- `Calendar`: complete calendar from 1 January 2014 to 31 December 2017, with unique Date, Year and Month (yyyy-MM). Marked as a date table using dataCategory Time and the Date key.
+- Active relationship Calendar[Date] (1) → Sales[Order Date] (*), with single-direction filtering from the calendar to transactions. Time slicers use Calendar rather than dates directly from Sales.
+- `ProjectRoot` is the repository directory parameter; change it in Transform data → Edit parameters when moving to another machine, then Refresh.
+- The clean file has one duplicate row removed following Hưng's decision; do not reprocess the data automatically. Do not switch the source back to raw.
 
-## Measure
+## Measures
 
 ### Total Sales
 
-Tổng doanh thu trong ngữ cảnh lọc hiện tại.
+Total sales in the current filter context.
 
 ```dax
 Total Sales =
 SUM ( Sales[Sales] )
 ```
 
-Định dạng: `$#,0.00;($#,0.00);$0.00`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `$#,0.00;($#,0.00);$0.00`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Total Profit
 
-Tổng lợi nhuận, giữ cả giao dịch lỗ.
+Total profit, retaining loss-making transactions.
 
 ```dax
 Total Profit =
 SUM ( Sales[Profit] )
 ```
 
-Định dạng: `$#,0.00;($#,0.00);$0.00`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `$#,0.00;($#,0.00);$0.00`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Total Orders
 
-Số Order ID khác nhau trong ngữ cảnh lọc; một đơn có thể có nhiều mặt hàng.
+Number of distinct Order IDs in the filter context; one order can contain multiple line items.
 
 ```dax
 Total Orders =
 DISTINCTCOUNT ( Sales[Order ID] )
 ```
 
-Định dạng: `#,0`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `#,0`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Total Quantity
 
-Tổng số lượng sản phẩm bán ra.
+Total quantity of products sold.
 
 ```dax
 Total Quantity =
 SUM ( Sales[Quantity] )
 ```
 
-Định dạng: `#,0`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `#,0`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Line Items
 
-Số dòng mặt hàng; không phải số đơn hàng.
+Number of line-item rows; this is not the number of orders.
 
 ```dax
 Line Items =
 COUNTROWS ( Sales )
 ```
 
-Định dạng: `#,0`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `#,0`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Profit Margin
 
-Biên lợi nhuận = tổng lợi nhuận / tổng doanh thu; không lấy trung bình biên theo dòng.
+Profit margin = total profit / total sales; do not average row-level margins.
 
 ```dax
 Profit Margin =
 DIVIDE ( [Total Profit], [Total Sales] )
 ```
 
-Định dạng: `0.00%;(0.00%);0.00%`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `0.00%;(0.00%);0.00%`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Average Order Value
 
-Doanh thu của các mặt hàng được lọc / số đơn chứa các mặt hàng đó; không tính toàn bộ giỏ hàng ngoài bộ lọc.
+Sales from the filtered line items / number of orders containing those items; this does not include the rest of the basket outside the filter.
 
 ```dax
 Average Order Value =
 DIVIDE ( [Total Sales], [Total Orders] )
 ```
 
-Định dạng: `$#,0.00;($#,0.00);$0.00`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `$#,0.00;($#,0.00);$0.00`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Loss Lines
 
-Số dòng mặt hàng có lợi nhuận âm; trả 0 khi không có dòng lỗ.
+Number of line items with negative profit; returns 0 when there are no loss-making rows.
 
 ```dax
 Loss Lines =
 COALESCE ( COUNTROWS ( FILTER ( Sales, Sales[Profit] < 0 ) ), 0 )
 ```
 
-Định dạng: `#,0`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `#,0`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Loss Line Rate
 
-Tỷ lệ dòng mặt hàng lỗ; không phải tỷ lệ đơn hàng lỗ.
+Proportion of loss-making line items; this is not the proportion of loss-making orders.
 
 ```dax
 Loss Line Rate =
 DIVIDE ( [Loss Lines], [Line Items] )
 ```
 
-Định dạng: `0.00%;(0.00%);0.00%`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `0.00%;(0.00%);0.00%`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Sales Previous Year
 
-Doanh thu cùng kỳ năm trước; chỉ trả kết quả khi chọn đúng một năm hoặc một tháng. Trả BLANK khi thiếu lịch sử hoặc chọn nhiều năm.
+Sales for the same period in the previous year; returns a result only when exactly one year or one month is selected. Returns BLANK when history is unavailable or multiple years are selected.
 
 ```dax
 Sales Previous Year =
 IF ( HASONEVALUE ( 'Calendar'[Year] ), CALCULATE ( [Total Sales], DATEADD ( 'Calendar'[Date], -1, YEAR ) ) )
 ```
 
-Định dạng: `$#,0.00;($#,0.00);$0.00`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `$#,0.00;($#,0.00);$0.00`. Test: compare with an independent CSV calculation in each context in the table below.
 
 ### Sales YoY %
 
-Tăng trưởng doanh thu cùng kỳ; BLANK khi kỳ hiện tại/kỳ trước thiếu dữ liệu hoặc mẫu số bằng 0.
+Year-over-year sales growth; BLANK when the current/prior period lacks data or the denominator is 0.
 
 ```dax
 Sales YoY % =
@@ -133,19 +133,19 @@ VAR CurrentSales = [Total Sales]
 RETURN IF ( ISBLANK ( CurrentSales ) || ISBLANK ( PriorSales ), BLANK (), DIVIDE ( CurrentSales - PriorSales, PriorSales ) )
 ```
 
-Định dạng: `0.00%;(0.00%);0.00%`. Kiểm thử: so sánh với phép tính độc lập trên CSV trong từng ngữ cảnh ở bảng bên dưới.
+Format: `0.00%;(0.00%);0.00%`. Test: compare with an independent CSV calculation in each context in the table below.
 
-## Kiểm tra trong các ngữ cảnh lọc
+## Checks across filter contexts
 
-Ngày 03/11/2026, đã chạy lại 11 measure trên engine Analysis Services cục bộ của Power BI Desktop 2.159.1231.0, sau Refresh bằng TOM từ CSV sạch. Đã mở lại PBIX và kiểm chứng trên engine riêng của file nộp. Kết quả: **66/66 PASS** trong 6 ngữ cảnh; kiểm tra riêng `DIVIDE(100, 0)` trả BLANK và `DIVIDE(0, 100)` trả 0 đều PASS.
+On 3 November 2026, all 11 measures were rerun on Power BI Desktop 2.159.1231.0's local Analysis Services engine after a TOM Refresh from the clean CSV. The PBIX was reopened and verified on the submission file's own engine. Result: **66/66 PASS** across 6 contexts; separate checks that `DIVIDE(100, 0)` returns BLANK and `DIVIDE(0, 100)` returns 0 also PASS.
 
-- [Kết quả DAX thật](kpi_powerbi_actual.json)
-- [Bảng đối chiếu 66 kết quả, sai số và trạng thái](kpi_validation.csv)
-- [Truy vấn DAX có thể chạy lại](../pbix/validate_kpis.dax)
+- [Actual DAX results](kpi_powerbi_actual.json)
+- [Comparison of 66 results, differences and statuses](kpi_validation.csv)
+- [Rerunnable DAX query](../pbix/validate_kpis.dax)
 
-Bảng dưới dùng giá trị hiển thị đã làm tròn; phép so sánh trong CSV dùng số chưa làm tròn.
+The table below uses rounded display values; the CSV comparison uses unrounded numbers.
 
-| Measure | Toàn bộ | 2017 + West + Technology | Kết quả |
+| Measure | All data | 2017 + West + Technology | Result |
 |---|---:|---:|---|
 | Total Sales | 2,296,919.4883 | 95,959.1480 | PASS |
 | Total Profit | 286,409.0805 | 18,983.8038 | PASS |
@@ -159,45 +159,45 @@ Bảng dưới dùng giá trị hiển thị đã làm tròn; phép so sánh tro
 | Sales Previous Year | BLANK | 65,981.1790 | PASS |
 | Sales YoY % | BLANK | 45.4341% | PASS |
 
-Các ngữ cảnh bổ sung: 2017 toàn bộ; 2014-01 không có kỳ trước (Previous Year/YoY đều BLANK); 2015-01 có kỳ trước; khu vực không tồn tại (SUM, DISTINCTCOUNT, tỷ lệ và YoY đều BLANK, Loss Lines = 0). Các giá trị này đều đã đối chiếu trên engine thật.
+Additional contexts: all of 2017; 2014-01 without a prior period (Previous Year/YoY both BLANK); 2015-01 with a prior period; a nonexistent region (SUM, DISTINCTCOUNT, ratios and YoY all BLANK, Loss Lines = 0). All these values were compared on the actual engine.
 
-Dung sai: tiền ≤ 0,01 USD; tỷ lệ ≤ 1e-8; số đếm khớp tuyệt đối. Chương trình đối chiếu dùng Python chuẩn (`csv`, `decimal`), không gọi DAX để tính kỳ vọng.
+Tolerances: currency ≤ USD 0.01; ratios ≤ 1e-8; counts match exactly. The comparison program uses the Python standard library (`csv`, `decimal`) and does not call DAX to calculate expected results.
 
-Chạy lại từ thư mục gốc sau khi mở project và Refresh trong Power BI:
+Rerun from the repository root after opening the project and refreshing in Power BI:
 
 ```powershell
 pwsh -NoProfile -File pbix/export_kpi_results.ps1
 python pbix/validate_kpis.py --actual docs/kpi_powerbi_actual.json
 ```
 
-Nếu chỉ chạy `python pbix/validate_kpis.py`, bảng kiểm tra sẽ trở về trạng thái Pending native DAX vì lúc đó chỉ có phép tính kỳ vọng. Muốn kiểm chứng lại kết quả đã lưu mà chưa mở Desktop, dùng lệnh có `--actual`; kết quả đó phản ánh lần chạy Desktop đã lưu, không phải model đang mở hiện tại.
+Running only `python pbix/validate_kpis.py` returns the validation table to Pending native DAX because only expected calculations are then available. To revalidate saved results without opening Desktop, use the command with `--actual`; those results reflect the saved Desktop run, rather than the model currently open.
 
-Khi lọc Category/Region/Segment, AOV là doanh thu của các dòng được giữ chia số đơn chứa các dòng đó. Tổng số đơn giữa các nhóm sản phẩm có thể vượt số đơn toàn bộ do một đơn xuất hiện ở nhiều nhóm. Không cộng các tỷ lệ hoặc số đơn giữa các nhóm.
+When filtering Category/Region/Segment, AOV is sales from retained rows divided by the number of orders containing those rows. Summing order counts across product groups can exceed the overall order count because an order can appear in multiple groups. Do not add ratios or order counts across groups.
 
 ## Dashboard
 
-Ba trang, mỗi trang 7 visual kể cả tiêu đề và 2 slicer: Tổng quan (Q1), Sản phẩm và thị trường (Q2–Q3), Giảm giá và lợi nhuận (Q4). Bảng và biểu đồ phản ánh cùng ngữ cảnh; nút tẩy trên slicer xóa lọc. Để so sánh năm, chọn một năm hoặc xóa bộ lọc. Biểu đồ theo tháng dùng Month yyyy-MM để tránh gộp tháng giữa nhiều năm.
+Three pages, each with 7 visuals including the title and 2 slicers: Overview (Q1), Products and Markets (Q2–Q3), Discounts and Profit (Q4). Tables and charts reflect the same context; the eraser button on a slicer clears its filter. To compare years, select one year or clear the filter. Monthly charts use Month yyyy-MM to avoid merging the same month across different years.
 
-## Trạng thái DoD
+## Definition of Done status
 
-Phần kỹ thuật Dashboard đã hoàn tất; còn bài kiểm tra thông điệp với một thành viên khác để xác nhận toàn bộ DoD.
+The dashboard's technical work is complete; the message test with another member remains outstanding before the full DoD can be confirmed.
 
-| Điều kiện | Trạng thái và bằng chứng |
+| Criterion | Status and evidence |
 |---|---|
-| Nguồn sạch, Refresh không lỗi | Đạt: đã Refresh PBIP, xuất RetailSales.pbix, mở lại và Refresh PBIX; 9.993 dòng, 5.009 đơn |
-| Ít nhất 5 measure, 2 measure vượt SUM/COUNT | Đạt: 11 measure, có AOV, Profit Margin, Loss Line Rate, Previous Year và YoY |
-| 5.009 đơn; tỷ lệ tính lại đúng theo bộ lọc | Đạt: DAX thật khớp phép tính CSV trong 6 ngữ cảnh |
-| Thiếu kỳ trước / mẫu số 0 | Đạt: 2014-01 và DIVIDE edge cases đã kiểm tra trên engine |
-| Tiêu đề, người dùng, KPI nổi bật, ít visual | Đã xem cả 3 trang trong Desktop, mỗi trang 7 visual kể cả 2 slicer và tiêu đề; đã chọn/bỏ năm 2017, KPI và biểu đồ cập nhật đúng |
-| Màu sắc, nhãn, định dạng thống nhất | Đã xem lại cả 3 trang; tiêu đề và KPI hiển thị đầy đủ, bảng/biểu đồ có cuộn ở nơi đã ghi rõ |
-| Người khác nêu thông điệp trong 10 giây | Chưa thực hiện; cần một thành viên khác trong nhóm |
-| Mỗi measure có định nghĩa và ghi chú kiểm thử | Đạt: 11 định nghĩa/công thức và bảng đối chiếu ở trên |
-| Ảnh từ bản dùng dữ liệu sạch | Đạt: screenshots/01_overview.png, 02_products_regions.png, 03_discounts.png và 04_model.png, chụp trực tiếp từ Desktop dùng CSV sạch |
+| Clean source, error-free Refresh | Passed: refreshed PBIP, exported RetailSales.pbix, reopened and refreshed PBIX; 9,993 rows, 5,009 orders |
+| At least 5 measures, including 2 beyond SUM/COUNT | Passed: 11 measures, including AOV, Profit Margin, Loss Line Rate, Previous Year and YoY |
+| 5,009 orders; ratios recalculate correctly under filters | Passed: actual DAX matches CSV calculations in 6 contexts |
+| Missing prior period / denominator of 0 | Passed: 2014-01 and DIVIDE edge cases checked on the engine |
+| Title, intended users, prominent KPIs, few visuals | Inspected all 3 pages in Desktop, each with 7 visuals including 2 slicers and a title; selected/cleared 2017, with KPIs and charts updating correctly |
+| Consistent colors, labels and formats | Reviewed all 3 pages; titles and KPIs display fully, tables/charts scroll where documented |
+| Another person states the message within 10 seconds | Not performed; requires another team member |
+| Each measure has a definition and test notes | Passed: 11 definitions/formulas and comparison table above |
+| Screenshots from the version using clean data | Passed: screenshots/01_overview.png, 02_products_regions.png, 03_discounts.png and 04_model.png, captured directly from Desktop using the clean CSV |
 
-Phân công hiện có tại role_allocation.md. Chưa xác nhận bài kiểm tra thông điệp 10 giây, chạy trên máy thành viên khác, nhận bàn giao hay tập thuyết trình; những mục này cần nhóm xác nhận. Khai báo AI đã bổ sung phần Codex rà soát hồi quy, chưa tự xác nhận thay khai báo của từng thành viên.
+Current role allocation is in role_allocation.md. The 10-second message test, execution on another member's machine, handover receipt and presentation rehearsal have not been confirmed; these require team confirmation. The AI declaration now includes Codex's regression review assistance; individual members' declarations have not been confirmed on their behalf.
 
-## Tài liệu kỹ thuật
+## Technical documentation
 
-- [Power BI projects và lưu lại thành PBIX](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview)
+- [Power BI projects and saving as PBIX](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview)
 - [DATEADD](https://learn.microsoft.com/en-us/dax/dateadd-function-dax)
 - [DIVIDE](https://learn.microsoft.com/en-us/dax/divide-function-dax)
